@@ -63,7 +63,7 @@
   .multrow{direction:ltr;text-align:center;margin:12px 0;color:var(--muted);}
   .multrow input{padding:8px;width:90px;background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:8px;text-align:center;font-size:16px;}
   #ext{direction:ltr;text-align:center;font-family:monospace;font-size:16px;line-height:2.1;}
-  #brandbar{position:fixed;top:8px;right:150px;z-index:20;display:flex;align-items:center;gap:6px;direction:ltr;}
+  #brandbar{position:fixed;top:8px;left:84px;right:auto;z-index:20;display:flex;align-items:center;gap:6px;direction:ltr;}
   #brand{font-family:system-ui,Tahoma,sans-serif;font-weight:900;font-size:15px;letter-spacing:.4px;line-height:1.3;background:linear-gradient(90deg,#050505 0 50%,#a855f7 50% 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-stroke:.5px #e9d5ff;filter:drop-shadow(0 0 6px rgba(168,85,247,.6));white-space:nowrap;}
   .mbrand{font-family:system-ui,Tahoma,sans-serif;font-weight:900;font-size:16px;letter-spacing:.4px;padding:10px 12px;direction:ltr;text-align:center;background:linear-gradient(90deg,#050505 0 50%,#a855f7 50% 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-stroke:.5px #e9d5ff;border-bottom:1px solid var(--line);}
   #dayBtn{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:5px 8px;font-size:15px;line-height:1;cursor:pointer;}
@@ -121,7 +121,14 @@
   .fnote{max-width:560px;margin:18px auto 0;padding:0;text-align:start;line-height:2;font-size:15px;}
   .fnote p{margin:6px 0;white-space:pre-line;}
   .fnote ol{margin:6px 0;padding-right:22px;}
-  #noteBtn{position:fixed;top:8px;right:62px;z-index:20;background:var(--accent);color:#fff;border:0;border-radius:10px;padding:6px 12px;font-size:15px;line-height:1;}
+  .qabox{margin-top:12px;border-top:1px solid var(--line);padding-top:10px;direction:rtl;text-align:start;}
+  .qabox h3{margin:0 0 8px;font-size:15px;}
+  .qarow{display:flex;gap:6px;}
+  #qaIn{flex:1;min-width:0;padding:8px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--text);font-family:inherit;font-size:14px;}
+  #qaSend{background:var(--accent);color:#fff;border:0;border-radius:8px;padding:8px 12px;font-size:14px;}
+  .qasug button{display:block;width:100%;text-align:start;margin:4px 0;background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:7px 9px;font-family:inherit;font-size:14px;}
+  .qaout{margin-top:8px;font-size:14px;line-height:1.8;min-height:1em;}
+  #noteBtn{position:fixed;top:8px;left:8px;right:auto;z-index:20;background:var(--accent);color:#fff;border:0;border-radius:10px;padding:6px 12px;font-size:15px;line-height:1;}
   body.locked #noteBtn{display:none}
   .notewin{max-width:420px;max-height:80vh;overflow:auto;text-align:start;}
   .notewin .fnote{padding:0;margin:0;}
@@ -210,7 +217,10 @@
   </div>
 </div>
 
-<div class="modal" id="noteModal" hidden><div class="win notewin"><button class="close" id="nClose" type="button">×</button><h2 data-i18n="noteBtn"></h2><div class="fnote"><p data-i18n="fnG1"></p><p data-i18n="fnG2"></p><p data-i18n="fnP1"></p><p data-i18n="fnP2"></p><p data-i18n="fnP4"></p><p data-i18n="fnP5"></p><p><a id="noteTg" class="tglink" target="_blank" rel="noopener" href="#">t.me/TheFormula0123</a></p></div></div></div>
+<div class="modal" id="noteModal" hidden><div class="win notewin"><button class="close" id="nClose" type="button">×</button><h2 data-i18n="noteBtn"></h2><div class="fnote"><p data-i18n="fnG1"></p><p data-i18n="fnG2"></p><p data-i18n="fnP1"></p><p data-i18n="fnP2"></p><p data-i18n="fnP4"></p><p data-i18n="fnP5"></p><p><a id="noteTg" class="tglink" target="_blank" rel="noopener" href="#">t.me/TheFormula0123</a></p></div>
+<div class="qabox" id="qaBox"><h3 id="qaTitle">💬 پرسش و پیام به ادمین</h3>
+<div class="qarow"><input id="qaIn" type="text" maxlength="300" placeholder="سؤال خودتون رو بنویسید"><button id="qaSend" type="button">ارسال</button></div>
+<div id="qaSug" class="qasug"></div><div id="qaOut" class="qaout"></div></div></div></div>
 <div class="tour" id="guide" hidden><div class="spot" id="gSpot"></div><div class="win guidewin at-top" id="gWin"><button class="close" id="gClose" type="button">×</button><div class="gprog" id="gProg"></div><h2 id="gTitle"></h2><p class="gdek" id="gDek"></p><p class="gbody" id="gBody"></p><p class="gex" id="gEx"></p><div class="gbtns"><button type="button" id="gPrev"></button><button type="button" id="gNext"></button></div></div></div>
 
 <div class="wrap">
@@ -1746,6 +1756,71 @@ document.getElementById('guide').addEventListener('click', e => { if (e.target.i
 document.getElementById('guideBtn').onclick = () => { menu.hidden = true; openGuide(); };
 document.getElementById('noteTg').href = SOCIAL.telegram;
 document.getElementById('gateTg').href = SOCIAL.telegram;
+const QA_FA = [
+  {q:'ماشین استخراج چطور کار می‌کنه؟', k:['کار','چطور','ماشین','استخراج','مکانیزم','چگونه'], a:'ماشین از عددهای خانه‌ها سه معادله حساب می‌کنه. نتیجه‌اش ردیف جواب (عدد ۱ تا ۴) است و بعدش زمان‌ها، نقطهٔ ورود و نقطهٔ پایان روی تقویم نشون داده میشن.'},
+  {q:'خانه‌ها رو چطور پر کنم؟', k:['خانه','پر','عدد','وارد'], a:'خانهٔ ۱ نقطهٔ شروع است و با دو بار لمس، تاریخ و ساعتش انتخاب میشه. خانه‌های ۲ و ۳ تایم‌ها هستن و خانه‌های ۴ تا ۶ عددها. عدد ضربی (×) رو هم وارد کنید.'},
+  {q:'علامت + و − یعنی چی؟', k:['علامت','+','−','sell','buy','خرید','فروش'], a:'علامت + برای Sell (فروش) و علامت − برای Buy (خرید) است. انتخاب علامت روی نتیجه اثر می‌گذاره.'},
+  {q:'روز یا کندل غایب چیه؟', k:['غایب','آخر هفته','شنبه','یکشنبه','تعطیل','کندل'], a:'اگه تیک «روز یا کندل غایب» رو بزنید، شنبه و یکشنبه از شمارش روزها و کندل‌ها حذف میشن. اگه تیک نزنید، شمارش ساعت به ساعت انجام میشه.'},
+  {q:'ثبت‌نام و ورود برای چیه؟', k:['ثبت','ورود','حساب','رمز','login','sign'], a:'استخراج فقط بعد از ثبت‌نام یا ورود فعال میشه. از منوی ☰ میتونید ثبت‌نام یا ورود کنید.'}
+];
+const QA_EN = [
+  {q:'How does the machine work?', k:['work','machine','extract','mechanism','function'], a:'The machine calculates three equations from the numbers in the cells. The result is an answer row (numbers 1 to 4), and then the times, entry point and end point are shown on the calendar.'},
+  {q:'How do I fill in the cells?', k:['cell','fill','enter','number','input'], a:'Cell 1 is the start point; double-tap it to choose the date and time. Cells 2 and 3 are the timers, and cells 4 to 6 are the numbers. Enter the multiplier (×) too.'},
+  {q:'What do the + and − signs mean?', k:['+','−','sell','buy'], a:'The + sign is Sell and the − sign is Buy. The sign you choose affects the result.'},
+  {q:'What is an absent day or candle?', k:['absent','weekend','saturday','sunday','holiday','candle','skip'], a:'If you tick "Absent day or candle", Saturdays and Sundays are removed from the day and candle count. If you leave it unticked, the count is done hour by hour.'},
+  {q:'Why do I need to sign up or log in?', k:['sign','log','login','account','password','register'], a:'Extraction works only after you sign up or log in. Use the ☰ menu to sign up or log in.'}
+];
+const QA_TXT = {
+  fa: {title:'💬 پرسش و پیام به ادمین', ph:'سؤال خودتون رو بنویسید', send:'ارسال',
+       fallback:'این سؤال در فهرست نیست. پیام شما ثبت شد و در زمان مشخص‌شده توسط ادمین پاسخ داده خواهد شد.',
+       login:'برای ارسال پیام ابتدا وارد شوید.', fail:'ارسال انجام نشد. دوباره تلاش کنید.'},
+  en: {title:'💬 Questions & messages to admin', ph:'Type your question', send:'Send',
+       fallback:'This question is not on the list. Your message has been saved, and the admin will reply at the scheduled time.',
+       login:'Please sign in first to send a message.', fail:'Sending failed. Please try again.'}
+};
+function qaList(){ return LANG === 'fa' ? QA_FA : QA_EN; }
+function qaT(k){ const d = QA_TXT[LANG] || QA_TXT.en; return d[k]; }
+function qaApplyLang(){
+  const h = document.getElementById('qaTitle'); if (h) h.textContent = qaT('title');
+  qaIn.placeholder = qaT('ph');
+  document.getElementById('qaSend').textContent = qaT('send');
+  const rtl = (LANG === 'fa' || LANG === 'ar');
+  qaIn.dir = rtl ? 'rtl' : 'ltr';
+  qaSug.innerHTML = ''; qaOut.textContent = '';
+}
+const qaIn = document.getElementById('qaIn'), qaSug = document.getElementById('qaSug'), qaOut = document.getElementById('qaOut');
+function qaMatches(t){
+  const x = t.toLowerCase().trim();
+  if (x.length < 2) return [];
+  return qaList().map(e => ({e, score: (e.q.toLowerCase().includes(x) ? 3 : 0) + e.k.filter(w => x.includes(w.toLowerCase())).length}))
+    .filter(r => r.score > 0).sort((r1, r2) => r2.score - r1.score).map(r => r.e);
+}
+function qaShowSug(){
+  const m = qaMatches(qaIn.value);
+  qaSug.innerHTML = '';
+  m.slice(0, 5).forEach(e => {
+    const b = document.createElement('button'); b.type = 'button'; b.textContent = e.q;
+    b.onclick = () => { qaOut.textContent = e.a; };
+    qaSug.appendChild(b);
+  });
+}
+qaIn.addEventListener('input', () => { qaOut.textContent = ''; qaShowSug(); });
+async function qaSend(){
+  const t = qaIn.value.trim();
+  if (!t) return;
+  const m = qaMatches(t);
+  if (m.length){ qaOut.textContent = m[0].a; qaShowSug(); return; }
+  if (!sb){ qaOut.textContent = T('noSignin'); return; }
+  const got = await sb.auth.getUser();
+  const u = got && got.data && got.data.user;
+  if (!u){ qaOut.textContent = qaT('login'); return; }
+  const { error } = await sb.from('app_messages').insert({ user_id: u.id, body: t });
+  if (error){ qaOut.textContent = qaT('fail'); return; }
+  qaOut.textContent = qaT('fallback');
+  qaIn.value = '';
+}
+document.getElementById('qaSend').addEventListener('click', qaSend);
+qaIn.addEventListener('keydown', e => { if (e.key === 'Enter'){ e.preventDefault(); qaSend(); } });
 document.getElementById('noteBtn').onclick = () => { document.getElementById('noteModal').hidden = false; };
 document.getElementById('nClose').onclick = () => { document.getElementById('noteModal').hidden = true; };
 document.getElementById('noteModal').addEventListener('click', e => { if (e.target.id === 'noteModal') e.target.hidden = true; });
@@ -1826,6 +1901,7 @@ function applyLang(){
   document.getElementById('signinMsg').textContent = '';
   renderCap();
   renderGuide();
+  qaApplyLang();
   paintDay();
   if (document.body.classList.contains('locked')) noteType(); else noteFull();
   update();
